@@ -1,5 +1,7 @@
 <img width="756" height="215" alt="Dataset" src="https://github.com/user-attachments/assets/d578e552-aaaf-4261-8571-0c80f1ef2556" />
+
 # Choice of architecture(s)
+
 ## Fashion Dataset
 Type Simple classification, large dataset
 🔷 Chosen:
