@@ -112,7 +112,7 @@ python train_search.py # low fidelity
 
 --train_portion default=0.5 
 
-<space>--init_channels default=8
+<space> --init_channels default=8
 
 python train.py 
 
