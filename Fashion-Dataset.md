@@ -91,7 +91,7 @@ Fidelity Dimensions are variables like number of epochs, resolution, dataset fra
 * Model Size: Refers to the network width, number of filters, or channels in the architecture. Smaller models train faster and use less memory; can act as a low-fidelity proxy for final architecture
 
 
-Since it’s small and fast, fidelity isn't about resolution — it's mainly about training budget. Below is a small table for possible fidelities for this set:
+Fidelity is mainly about training budget. Below is a small table for possible fidelities for this set:
 
 | Fidelity Type | Value During Search Phase | Final Training | Comments | 
 | --- | --- | --- | --- |
