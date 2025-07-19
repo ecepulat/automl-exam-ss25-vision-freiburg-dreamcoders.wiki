@@ -104,3 +104,12 @@ Fidelity is mainly about training budget. Below is a small table for possible fi
 
 Resolution and Augmentation as fidelity will not be used since there will be no gain from downscaling and distorting images, it’s best to keep them fixed.
 
+## For the DARTS code that we found:
+python train_search.py \ # for low fidelity
+  --epochs 10 \
+  --train_portion 0.3 \
+  --init_channels 8 \
+python train_final.py \
+  --epochs 100 \
+  --train_portion 1.0 \
+  --init_channels 36 \
