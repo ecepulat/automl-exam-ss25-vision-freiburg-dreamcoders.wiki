@@ -26,7 +26,7 @@ How does DARTS work?
 
 Imagine we have an image, but we don't know which operations (e.g., 3×3 conv, 5×5 conv, max pooling, etc.) to apply. DARTS handles this by using all of these operations in the search space and assigning each one a weight α (initialized randomly at first). It applies all operations separately to the image and then combines the results by weighting them with α. This gives us a feature map.The process continues layer by layer: at each step, all candidate operations are applied, and their outputs are combined based on their weights. Eventually, we get a final output and compute the loss.During backpropagation, both the architecture weights α and the model weights w are updated using gradients. After training, we look at the learned α values and select the operation with the highest weight on each edge. This gives us the final, discrete architecture.
 
-### Questions
+## Questions
 Question 1:
 
 What is the main difference between DARTS and the other one-shot NAS methods we saw before?
