@@ -60,3 +60,22 @@ RobustDARTS stops the architecture optimization early, before the curvature of t
 Answer:
 
 RobustDARTS stops the architecture optimization early to avoid entering regions of the search space where the validation loss becomes highly sensitive to small changes in the architecture parameters (α). When the curvature of the validation loss is high, it means the model is overfitting to the continuous α values, and small changes in α can cause large swings in performance. However, after the DARTS search, we discretize the architecture by selecting the strongest operation per edge (i.e., converting soft α values into hard decisions). If the α values have overfitted to a sharp region of the loss landscape, the final discretized architecture may perform poorly because it no longer benefits from the soft combination of operations. By stopping early—before the curvature becomes too high—RobustDARTS helps preserve architectures that generalize better after discretization.
+
+# Space of Possible Augmentations 
+
+Since the dataset is large, balanced and resolutions of the images are too low,  using augmentation can potentially harm the information. So, for this dataset augmentation will not be used for both the search phase and final training.
+
+# Choice and Design of Fidelity Dimension(s)
+
+Fidelity Dimensions are variables like number of epochs, resolution, dataset fraction, or model size that you reduce during the search phase to save compute.
+Since it’s small and fast, fidelity isn't about resolution — it's mainly about training budget. Below is a small table for possible fidelities for this set:
+
+| Fidelity Type | Value During Search Phase | Final Training | Comments | 
+| --- | --- | --- | --- |
+| Epochs | 5-10 | 50-100 | Saves compute time, fast proxy of performance |
+| Dataset Fraction | 20-50% of the training set | 100% | Cheap early evaluations during search |  
+| Resolution | 28x28 | 28x28| Will not be changed, there will be no gain from downscaling| 
+| Model Size| Small CNN or ResNet18 | Small CNN or ResNet18 | Larger models won’t give much gain |
+
+Resolution and Augmentation as fidelity will not be used since there will be no gain from downscaling and distorting images, it’s best to keep them fixed.
+
