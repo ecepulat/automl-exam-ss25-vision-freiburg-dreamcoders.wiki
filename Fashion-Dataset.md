@@ -86,9 +86,9 @@ Fidelity Dimensions are variables like number of epochs, resolution, dataset fra
 
 * Dataset Fraction: The percentage of the training dataset used (e.g., 20%, 50%, 100%) Reduces training time in the search phase by using a smaller sample of the full dataset.
 
-* Model Size: Refers to the network width, number of filters, or channels in the architecture. Smaller models train faster and use less memory; can act as a low-fidelity proxy for final architecture
-
 * Resolution: Input image size (e.g., 28×28, 64×64, 128×128) Lower resolution speeds up training, but may lose fine details
+
+* Model Size: Refers to the network width, number of filters, or channels in the architecture. Smaller models train faster and use less memory; can act as a low-fidelity proxy for final architecture
 
 
 Since it’s small and fast, fidelity isn't about resolution — it's mainly about training budget. Below is a small table for possible fidelities for this set:
