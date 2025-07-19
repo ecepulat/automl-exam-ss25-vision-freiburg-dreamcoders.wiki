@@ -114,7 +114,7 @@ python train_search.py # low fidelity
 
   --init_channels default=8
 
-python train_final.py 
+python train.py 
 
   --epochs default=100
 
