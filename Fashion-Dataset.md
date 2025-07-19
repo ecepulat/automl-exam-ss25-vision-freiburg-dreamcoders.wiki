@@ -95,10 +95,11 @@ Fidelity is mainly about training budget. Below is a small table for possible fi
 
 | Fidelity Type | Value During Search Phase | Final Training | Comments | 
 | --- | --- | --- | --- |
-| Epochs | 5-10 | 50-100 | Saves compute time, fast proxy of performance |
+| Epochs | 5-10* | 50-100 | Saves compute time, fast proxy of performance |
 | Dataset Fraction | 20-50% of the training set | 100% | Cheap early evaluations during search |  
 | Resolution | 28x28 | 28x28| Will not be changed, there will be no gain from downscaling| 
 | Model Size| Small CNN or ResNet18 | Small CNN or ResNet18 | Larger models won’t give much gain |
 
+* We can also try 3–5 epochs during search to test more candidates quickly, and increase if needed.
 Resolution and Augmentation as fidelity will not be used since there will be no gain from downscaling and distorting images, it’s best to keep them fixed.
 
