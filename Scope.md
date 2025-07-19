@@ -1,4 +1,16 @@
-<img width="756" height="215" alt="Dataset" src="https://github.com/user-attachments/assets/d578e552-aaaf-4261-8571-0c80f1ef2556" />
+<html>
+<body>
+<!--StartFragment-->
+Dataset name | # Classes | # Train samples | # Test samples | # Channels | Resolution | Reference Accuracy
+-- | -- | -- | -- | -- | -- | --
+fashion | 10 | 60,000 | 10,000 | 1 | 28x28 | 0.88
+flowers | 102* | 5732 | 2,457 | 3 | 512x512 | 0.55
+emotions | 7 | 28709 | 7,178 | 1 | 48x48 | 0.40
+final test dataset | TBA | TBA | TBA | TBA | TBA | TBA
+
+<!--EndFragment-->
+</body>
+</html>
 
 # Choice of architecture(s)
 
