@@ -62,12 +62,35 @@ Answer:
 RobustDARTS stops the architecture optimization early to avoid entering regions of the search space where the validation loss becomes highly sensitive to small changes in the architecture parameters (α). When the curvature of the validation loss is high, it means the model is overfitting to the continuous α values, and small changes in α can cause large swings in performance. However, after the DARTS search, we discretize the architecture by selecting the strongest operation per edge (i.e., converting soft α values into hard decisions). If the α values have overfitted to a sharp region of the loss landscape, the final discretized architecture may perform poorly because it no longer benefits from the soft combination of operations. By stopping early—before the curvature becomes too high—RobustDARTS helps preserve architectures that generalize better after discretization.
 
 # Space of Possible Augmentations 
+Augmentation refers to techniques that artificially increase data variety during training, helping models generalize better. Common augmentations for image data include:
 
-Since the dataset is large, balanced and resolutions of the images are too low,  using augmentation can potentially harm the information. So, for this dataset augmentation will not be used for both the search phase and final training.
+* Flipping (horizontal, vertical)
+
+* Rotation
+
+* Cropping
+
+* Color jitter
+
+* Scaling/stretching
+
+* Noise injection
+
+In this case, dataset is grayscale (1 channel), 28×28 pixels, applying heavy augmentations would distort the data and harm the inofrmation. So, for this dataset augmentation will not be used for both the search phase and final training.
 
 # Choice and Design of Fidelity Dimension(s)
 
 Fidelity Dimensions are variables like number of epochs, resolution, dataset fraction, or model size that you reduce during the search phase to save compute.
+
+* Epochs: The number of passes through the full training data (e.g., 5, 10, 50, 100) Evaluates configurations faster when trained for fewer epochs; enables early rejection of bad candidates.
+
+* Dataset Fraction: The percentage of the training dataset used (e.g., 20%, 50%, 100%) Reduces training time in the search phase by using a smaller sample of the full dataset.
+
+* Model Size: Refers to the network width, number of filters, or channels in the architecture. Smaller models train faster and use less memory; can act as a low-fidelity proxy for final architecture
+
+* Resolution: Input image size (e.g., 28×28, 64×64, 128×128) Lower resolution speeds up training, but may lose fine details
+
+
 Since it’s small and fast, fidelity isn't about resolution — it's mainly about training budget. Below is a small table for possible fidelities for this set:
 
 | Fidelity Type | Value During Search Phase | Final Training | Comments | 
