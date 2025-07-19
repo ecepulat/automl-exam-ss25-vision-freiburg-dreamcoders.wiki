@@ -108,11 +108,11 @@ Resolution and Augmentation as fidelity will not be used since there will be no 
 
 python train_search.py # low fidelity
 
-  --epochs default=10
+<br /> --epochs default=10
 
-  --train_portion default=0.5 
+<br />--train_portion default=0.5 
 
-  --init_channels default=8
+<br />--init_channels default=8
 
 python train.py 
 
