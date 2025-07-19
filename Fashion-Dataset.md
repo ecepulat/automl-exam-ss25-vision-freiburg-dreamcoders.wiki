@@ -1,20 +1,11 @@
-<html>
-<body>
-<!--StartFragment-->
-Dataset name | # Classes | # Train samples | # Test samples | # Channels | Resolution | Reference Accuracy
--- | -- | -- | -- | -- | -- | --
-fashion | 10 | 60,000 | 10,000 | 1 | 28x28 | 0.88
-flowers | 102* | 5732 | 2,457 | 3 | 512x512 | 0.55
-emotions | 7 | 28709 | 7,178 | 1 | 48x48 | 0.40
-final test dataset | TBA | TBA | TBA | TBA | TBA | TBA
-
-<!--EndFragment-->
-</body>
-</html>
+| Dataset Name| # of Classes| # Train Samples | # Test Samples| # Channels | Resolution | Reference Accuracy|
+| --- | --- | --- | --- | --- | --- | --- |
+| Fashion | 10 | 60,000 | 10,000 | 1 | 28x28 | 0.88 |
+| Flowers | 102 | 5732 | 2457 | 3 | 512x512 | 0.55 |
+| Emotions | 7 | 28,709 | 7178 | 1 | 48x48 | 0.40 |
+| Final Test Dataset | TBA | TBA | TBA | TBA | TBA | TBA | TBA|
 
 # Choice of architecture(s)
-
-## Fashion Dataset
 Type Simple classification, large dataset
 
 Chosen:
