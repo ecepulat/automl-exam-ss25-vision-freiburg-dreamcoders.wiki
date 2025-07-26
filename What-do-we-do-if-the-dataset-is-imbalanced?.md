@@ -17,8 +17,8 @@ What to do for these components?
 * * Use WeightedRandomSampler in PyTorch DataLoader or implement class-aware augmentation
 * Evaluation: Use Class-Balanced Metrics
 * * Instead of plain accuracy, compute:
-> * * Macro F1-score
-> * * Balanced Accuracy
-> * * Confusion Matrix (auto-draw)
+> Macro F1-score
+> Balanced Accuracy
+> Confusion Matrix (auto-draw)
 * HPO Objective Should Use Balanced Metrics
 * * Ensure the optimization goal (e.g., Optuna objective) is not plain accuracy if imbalance is detected.
