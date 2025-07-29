@@ -1,8 +1,8 @@
-<img width="1179" height="707" alt="Screenshot from 2025-07-29 14-24-17" src="https://github.com/user-attachments/assets/dfba8a35-dade-4823-95a3-a091c6f40939" />
+<img width="500" height="707" alt="Screenshot from 2025-07-29 14-24-17" src="https://github.com/user-attachments/assets/dfba8a35-dade-4823-95a3-a091c6f40939" />
 
 
 
-Okay great. But it is not that simple. When we have too big images = high resolution for example 512x512 it is still hard for BO to search in the space. So we still need multi-fidelity techniques specially on the image resolution. So what do we do? We reduce the img reso when we do the arch search. Ok good but how much should we reduce?   Answer: **We should reduce the reso enough to speed up the search, but keep it large enough to find an architecture that will also perform well on original size of the images.**  So should we do it half maybe? 
+Okay great. But it is not that simple. When we have too big images = high resolution for example 512x512 it is still hard for BO to search in the space. So we still need multi-fidelity techniques specially on the image resolution. So what do we do? We reduce the img reso when we do the arch search. Ok good but how much should we reduce?   Answer: **We should reduce the reso enough to speed up the search, but keep it large enough to find an architecture that will also perform well on original size of the images.**  So should we do it half maybe? Like if you have 512x512 then use 256x256 during search. 
 
 Another thing, we know that EfficientNet-B4 worked really well on this flower dataset (512x512):
 Epoch 6: Loss=0.0266, Accuracy=0.9931
