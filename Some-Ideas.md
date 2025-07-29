@@ -16,3 +16,13 @@ How should we shape our search space (optuna_train_search.py) and possible archi
 
 <img width="674" height="568" alt="image" src="https://github.com/user-attachments/assets/927ffa75-5161-45df-8bd9-f2455bfdec5d" />
 
+
+
+
+
+
+
+
+
+Downsampling logic!! If you downsample too much the resolution shrinks. So you will define a downsampling budget according to the resolution of the input image:
+<img width="400" height="450" alt="image" src="https://github.com/user-attachments/assets/eddf138a-0025-4112-aa9f-87c832338056" />
