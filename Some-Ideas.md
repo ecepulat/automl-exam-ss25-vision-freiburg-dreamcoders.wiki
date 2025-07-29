@@ -14,5 +14,5 @@ Epoch 6: Loss=0.0266, Accuracy=0.9931
 
 How should we shape our search space (optuna_train_search.py) and possible architecture (model_builder.py) by using this prior knowledge?
 
-<img width="874" height="768" alt="image" src="https://github.com/user-attachments/assets/927ffa75-5161-45df-8bd9-f2455bfdec5d" />
+<img width="674" height="568" alt="image" src="https://github.com/user-attachments/assets/927ffa75-5161-45df-8bd9-f2455bfdec5d" />
 
