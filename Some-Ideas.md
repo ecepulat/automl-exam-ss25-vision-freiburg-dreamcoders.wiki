@@ -28,3 +28,10 @@ Downsampling logic!! If you downsample too much the resolution shrinks. So you w
 
 
 <img width="400" height="350" alt="image" src="https://github.com/user-attachments/assets/eddf138a-0025-4112-aa9f-87c832338056" />
+
+
+
+
+The importance of Defining the HPO Space with Prior Knowledge
+
+During hyperparameter optimization, we defined a broad search space that included multiple optimizer types (Adam, SGD, RMSprop, AdamW), a wide learning rate range, and varying values for min_samples_per_class and batch_size. Despite this, Optuna selected a configuration using the RMSprop optimizer with a very low learning rate of approximately 1.84e-5 as the best trial based on validation accuracy. However, when this configuration was evaluated on the test set, it performed worse than a manually chosen baseline configuration that used the Adam optimizer with a standard learning rate of 1e-4. This discrepancy suggests that RMSprop may not be well-suited for our convolutional architecture and high-resolution image classification task. It also highlights the importance of constraining the search space based on domain knowledge—in this case, favoring optimizers like Adam and AdamW which are empirically more effective for deep vision models.
