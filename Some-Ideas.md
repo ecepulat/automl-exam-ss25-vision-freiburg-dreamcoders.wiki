@@ -35,3 +35,35 @@ Downsampling logic!! If you downsample too much the resolution shrinks. So you w
 The importance of Defining the HPO Space with Prior Knowledge
 
 During hyperparameter optimization, we defined a broad search space that included multiple optimizer types (Adam, SGD, RMSprop, AdamW), a wide learning rate range, and varying values for min_samples_per_class and batch_size. Despite this, Optuna selected a configuration using the RMSprop optimizer with a very low learning rate of approximately 1.84e-5 as the best trial based on validation accuracy. However, when this configuration was evaluated on the test set, it performed worse than a manually chosen baseline configuration that used the Adam optimizer with a standard learning rate of 1e-4. This discrepancy suggests that RMSprop may not be well-suited for our convolutional architecture and high-resolution image classification task. It also highlights the importance of constraining the search space based on domain knowledge—in this case, favoring optimizers like Adam and AdamW which are empirically more effective for deep vision models.
+
+Suggestions in case of  " hyperparameter optimization (HPO) selects a configuration that performs worse than the baseline." 
+1. Fix the Optimizer Search Space:
+RMSprop is outdated for CV and often unstable for deep CNNs. 
+SGD requires heavy tuning (e.g., momentum, learning rate schedule) and longer training to shine.
+
+optimizer_name = trial.suggest_categorical("optimizer", ["Adam", "AdamW"])
+
+2. Tune Weight Decay (L2 Regularization)
+ Regularization is crucial to control overfitting, especially on small or imbalanced datasets like Flowers.
+
+weight_decay = trial.suggest_float("weight_decay", 1e-6, 1e-3, log=True)
+
+if optimizer_name == "Adam":
+    optimizer = torch.optim.Adam(model.parameters(), lr=lr, weight_decay=weight_decay)
+elif optimizer_name == "AdamW":
+    optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
+
+3. Warm-Start Optuna with Your Best Known Config
+So we realized a set of hyperparameters works well so use this as a baseline. Optuna will try to outperform that.
+
+study.enqueue_trial({
+    "min_samples_per_class": 200,
+    "batch_size": 32,
+    "optimizer": "Adam",
+    "learning_rate": 1e-4,
+    "weight_decay": 1e-4
+})
+
+4. Increase Epochs if Budget Allows
+Try different HP settings for longer. 
+
