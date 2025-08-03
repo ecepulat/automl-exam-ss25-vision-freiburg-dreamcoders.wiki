@@ -51,4 +51,16 @@ It will:
 * Used dataset_name to dynamically build paths and datasets
 
 * Ensured the print/log behavior mirrors final_train() in optuna_train.py
+# Test the training 
 
+evaluate_on_test(dataset_name, best_architecture_params, save_dir)
+* Loads final trained model from save_dir/weights.pt
+
+* Uses test.csv and images_test/ for evaluation
+
+* Applies correct transform (from dataset_analysis_<name>.json)
+
+* Logs:
+> * Accuracy
+> * Full classification report
+> * To log.txt inside save_dir
