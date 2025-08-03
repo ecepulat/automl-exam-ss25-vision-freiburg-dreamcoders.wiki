@@ -12,4 +12,4 @@ Removed analyze_dataset(dataset_name), unnecessary now, since automl_pipeline.py
 
 Made all paths OS-independent using os.path.join(...) 
 
-Removed fallback logic for metadata (which assumed wrong working directories):
+Removed fallback logic for metadata (which assumed wrong working directories)
