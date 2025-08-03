@@ -64,3 +64,13 @@ evaluate_on_test(dataset_name, best_architecture_params, save_dir)
 > * Accuracy
 > * Full classification report
 > * To log.txt inside save_dir
+
+# Optuna-based DARTS HPO script
+Key Features:
+* Accepts dataset_name and best_architecture_params
+
+* Internally splits train.csv for validation
+
+* Optimizes: learning_rate, weight_decay, batch_size, drop_path_prob
+
+* Returns best_hpo_params for final training
