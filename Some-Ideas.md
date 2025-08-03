@@ -73,3 +73,19 @@ Problem: When we run EfficientNET-B4 on the flowers dataset it showed good conve
 <img width="300" height="200" alt="EfficientNet-B4_convergence" src="https://github.com/user-attachments/assets/14b17b79-373c-4477-812a-07c2e91a4486" />
 
 <img width="300" height="200" alt="custom_flowers_convergence" src="https://github.com/user-attachments/assets/dbd682f2-42ad-4cba-88d0-109df31df9cd" />
+The thing is we have a limited time in NAS, so we cannot just give a huge space and hours to run and expect optuna to find the best architecture. But rather we should give a reasonable space. 
+
+ Things we can do in NAS:
+1-Require at least one pooling layer (avg or max) Prevent degenerate architectures with "pool_type": "none".(remove none)
+2- Vary number of layers per trial: e.g., 9–15	Improves exploration of depth vs performance (it was 6-12)
+3- Remove expansion 1 from the search space. EfficientNet always uses expansion ≥ 3 (most often 6).
+expansion = 6 if i < 3 else trial.suggest_categorical(f"expansion{i}", [3, 4, 6]) -> This ensures strong early layers (first 3 blocks) and saves bad trials from under-expressiveness.
+4- use_residual = True if i >= num_layers // 2 else trial.suggest_categorical(f"useresidual{i}", [True, False])
+Residuals help deeper blocks converge faster.
+5- use_depthwise = trial.suggest_categorical(f"usedepthwise{i}", [True, False]) if i % 2 == 0 else False
+This limits depthwise to ~50% of blocks in a deterministic but flexible way.
+6- Encouraging Hierarchical Filter Growth. Dont chose randomly. Random filters like 160 → 64 → 192 break feature hierarchy and confuse the learning process. This wastes time. 
+<img width="500" height="300" alt="Pasted image" src="https://github.com/user-attachments/assets/eff8b8c5-c4b8-411f-a682-c40eb334a0ee" />
+
+
+1- Custom starts with a really high loss. 
