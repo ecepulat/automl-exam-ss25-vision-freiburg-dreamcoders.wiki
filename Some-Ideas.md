@@ -67,3 +67,9 @@ study.enqueue_trial({
 4. Increase Epochs if Budget Allows
 Try different HP settings for longer. 
 
+Problem: When we run EfficientNET-B4 on the flowers dataset it showed good convergence but when we found our custom architecture using NAS it's performance was highly below than EfficientNet. What can we do (not dataset specific)?  What are the reasons?
+
+
+<img width="300" height="200" alt="EfficientNet-B4_convergence" src="https://github.com/user-attachments/assets/14b17b79-373c-4477-812a-07c2e91a4486" />
+
+<img width="300" height="200" alt="custom_flowers_convergence" src="https://github.com/user-attachments/assets/dbd682f2-42ad-4cba-88d0-109df31df9cd" />
