@@ -87,5 +87,35 @@ This limits depthwise to ~50% of blocks in a deterministic but flexible way.
 6- Encouraging Hierarchical Filter Growth. Dont chose randomly. Random filters like 160 → 64 → 192 break feature hierarchy and confuse the learning process. This wastes time. 
 <img width="500" height="300" alt="Pasted image" src="https://github.com/user-attachments/assets/eff8b8c5-c4b8-411f-a682-c40eb334a0ee" />
 
+Things we can do in HPO:
+1- learning_rate = trial.suggest_float("learning_rate", 1e-5, 1e-3, log=True)  
+Adam	Mixes weight decay into gradient updates (bad)	More sensitive to large LRs
+AdamW	Applies weight decay outside of gradients (decoupled) ✅	More stable with higher LRs ✅
+🚫 With Adam:
+    Weight decay interferes with gradient momentum
+    Too high learning rate → explodes easily
+    Typically needs smaller LR (1e-4 to 5e-4)
+✅ With AdamW:
+    Weight decay applied after the gradient step
+    Learns faster and more stable under higher LR
+    Works well with larger LR (3e-4 to 3e-3)
 
-1- Custom starts with a really high loss. 
+**Problem_ Custom starts with a really high loss. ** -> this can be due to wrong weight initialization. 
+In the final training 
+Layer	Default in PyTorch	Best for ReLU
+Conv2d	kaiming_uniform_	kaiming_normal_ ✅
+Linear	kaiming_uniform_	kaiming_normal_ ✅
+
+✅ Recommendation Summary
+1. Keep using ReLU
+    It's efficient, widely supported, and fits your NAS search space.
+    Works perfectly with kaiming_normal_ initialization.
+    No need to increase complexity unless you're trying high-depth models or transformers.
+2. Manually apply kaiming_normal_ initialization
+    Because PyTorch uses kaiming_uniform_ by default, which is slightly worse in convergence for deep ReLU networks.
+    kaiming_normal_ typically gives lower starting loss and faster convergence, especially in CNNs.
+
+Higher initial loss	Lower initial loss ✅
+Slower convergence	Faster convergence ✅
+Potential instability	More stable gradients ✅
+Depends on PyTorch default	You're in full control ✅
