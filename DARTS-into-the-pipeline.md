@@ -1,3 +1,4 @@
+# Changes for train_search
 darts_train_search.py has been refactored into a modular function darts_arch_search(dataset_name) and now:
 
 * Trains with DARTS for a fixed number of epochs.
@@ -25,4 +26,29 @@ Removed fallback logic for metadata (which assumed wrong working directories)
 * saving the genotype to JSON
 
 * returning genotype_dict
+
+# Changes for full train
+We createted a function: full_train(dataset_name, best_architecture_params, best_hpo_params)
+
+It will:
+* Load the correct genotype from best_architecture_params
+
+* Apply all hyperparameters from best_hpo_params
+
+* Use early stopping
+
+* Match the behavior and output format of final_train() from Optuna
+
+* Log final validation accuracy and optionally test set performance
+
+## Changes Made
+* Converted the main() block into full_train(...)
+
+* Replaced args = SimpleNamespace(...) with args passed from the pipeline
+
+* Removed hardcoded paths and dependencies on global args
+
+* Used dataset_name to dynamically build paths and datasets
+
+* Ensured the print/log behavior mirrors final_train() in optuna_train.py
 
