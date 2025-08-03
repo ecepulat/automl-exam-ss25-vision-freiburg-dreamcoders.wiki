@@ -13,3 +13,16 @@ Removed analyze_dataset(dataset_name), unnecessary now, since automl_pipeline.py
 Made all paths OS-independent using os.path.join(...) 
 
 Removed fallback logic for metadata (which assumed wrong working directories)
+
+✅ run_darts_search() returning both best_val_acc and best_genotype
+
+✅ darts_arch_search() at the bottom, responsible for:
+
+* printing the best validation accuracy
+
+* printing and logging the best genotype
+
+* saving the genotype to JSON
+
+* returning genotype_dict
+
