@@ -61,9 +61,9 @@ evaluate_on_test(dataset_name, best_architecture_params, save_dir)
 * Applies correct transform (from dataset_analysis_<name>.json)
 
 * Logs:
-> * Accuracy
-> * Full classification report
-> * To log.txt inside save_dir
+* * Accuracy
+* * Full classification report
+* * To log.txt inside save_dir
 
 # Optuna-based DARTS HPO script
 Key Features:
